@@ -1,0 +1,84 @@
+name: "Verbesserungsvorschlag / Feature Request"
+description: "Schlage neue Funktionen oder Verbesserungen vor."
+title: "[FEATURE] "
+labels: ["enhancement"]
+
+body:
+  - type: dropdown
+    id: project
+    attributes:
+      label: "Projekt / Project"
+      options:
+        - AETHERYN RPG
+        - AETHERYN Generator
+        - AETHERYN Command UI
+        - Alle Projekte / All projects
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: "AETHERYN-Version"
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Kategorie / Category"
+      options:
+        - Neue Funktion / New feature
+        - Spielmechanik / Gameplay
+        - Gegenstände / Items
+        - Waffen / Weapons
+        - Rüstungen / Armor
+        - Kreaturen / Creatures
+        - NPCs
+        - Quests
+        - Benutzeroberfläche / User interface
+        - Designengine / Design engine
+        - Übersetzungsengine / Translation engine
+        - Kompatibilität / Compatibility
+        - Einstellungen / Settings
+        - Performance
+        - Sonstiges / Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Vorschlag / Suggestion"
+      description: "Beschreibe deine gewünschte Funktion / Describe your requested feature."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: "Begründung / Reason"
+      description: "Warum wäre diese Verbesserung sinnvoll?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: implementation
+    attributes:
+      label: "Umsetzungsidee / Implementation idea"
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: "Bilder und Beispiele / Images and examples"
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: "Weitere Informationen / Additional information"
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "Bestätigung / Confirmation"
+      options:
+        - label: "Ich habe nach bestehenden Vorschlägen gesucht / I checked existing requests."
+          required: true
