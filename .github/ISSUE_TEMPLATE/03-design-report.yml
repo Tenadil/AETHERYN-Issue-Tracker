@@ -1,0 +1,96 @@
+name: "Designfehler / Design Report"
+description: "Melde Darstellungsfehler in der AETHERYN-Oberfläche."
+title: "[DESIGN] "
+labels: ["bug", "design"]
+
+body:
+  - type: dropdown
+    id: project
+    attributes:
+      label: "Projekt / Project"
+      options:
+        - AETHERYN RPG
+        - AETHERYN Generator
+        - AETHERYN Command UI
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: "AETHERYN-Version"
+    validations:
+      required: true
+
+  - type: input
+    id: design
+    attributes:
+      label: "Verwendetes Design / Selected theme"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Betroffener Bereich / Affected area"
+      options:
+        - Menüs / Menus
+        - Buttons
+        - Tooltips
+        - Mouseover
+        - Schriftart / Font
+        - Symbole / Icons
+        - Mauszeiger / Cursor
+        - Inventar / Inventory
+        - HUD
+        - Scrollleisten / Scrollbars
+        - Textumbrüche / Text wrapping
+        - Fremdmod / Third-party mod
+        - Sonstiges / Other
+    validations:
+      required: true
+
+  - type: input
+    id: affected_mod
+    attributes:
+      label: "Betroffene Mod / Affected mod"
+      description: "Falls zutreffend / If applicable"
+
+  - type: input
+    id: resolution
+    attributes:
+      label: "Bildschirmauflösung / Screen resolution"
+      placeholder: "1920 x 1080"
+
+  - type: input
+    id: gui_scale
+    attributes:
+      label: "GUI-Skalierung / GUI scale"
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Fehlerbeschreibung / Description"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: "Schritte / Steps to reproduce"
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: "Screenshots"
+      description: "Bitte einen Screenshot anhängen / Please attach a screenshot."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "Bestätigung / Confirmation"
+      options:
+        - label: "Ich habe nach bestehenden Meldungen gesucht / I checked existing issues."
+          required: true
