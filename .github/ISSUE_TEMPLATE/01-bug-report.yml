@@ -1,0 +1,85 @@
+name: "Fehler melden / Bug Report"
+description: "Melde einen Fehler in einem AETHERYN-Projekt."
+title: "[BUG] "
+labels: ["bug"]
+
+body:
+  - type: dropdown
+    id: project
+    attributes:
+      label: "Projekt / Project"
+      options:
+        - AETHERYN RPG
+        - AETHERYN Generator
+        - AETHERYN Command UI
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: "AETHERYN-Version"
+      placeholder: "0.8.234"
+    validations:
+      required: true
+
+  - type: input
+    id: minecraft
+    attributes:
+      label: "Minecraft-Version"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: "Spielumgebung / Environment"
+      options:
+        - Singleplayer
+        - Multiplayer
+        - Dedicated Server
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Fehlerbeschreibung / Description"
+      description: "Was ist passiert?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: "Schritte / Steps to reproduce"
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Erwartetes Verhalten / Expected behavior"
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: "Screenshots"
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Logs / Crash Reports"
+      description: "Bitte persönliche Daten vorher entfernen."
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "Bestätigung / Confirmation"
+      options:
+        - label: "Ich habe nach bestehenden Fehlermeldungen gesucht / I checked existing issues."
+          required: true
