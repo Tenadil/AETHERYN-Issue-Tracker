@@ -1,0 +1,93 @@
+name: "Absturz melden / Crash Report"
+description: "Melde einen Spiel- oder Programmabsturz."
+title: "[CRASH] "
+labels: ["bug", "crash"]
+
+body:
+  - type: dropdown
+    id: project
+    attributes:
+      label: "Projekt / Project"
+      options:
+        - AETHERYN RPG
+        - AETHERYN Generator
+        - AETHERYN Command UI
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: "AETHERYN-Version"
+    validations:
+      required: true
+
+  - type: input
+    id: minecraft
+    attributes:
+      label: "Minecraft-Version"
+      description: "Falls zutreffend / If applicable"
+
+  - type: input
+    id: modloader
+    attributes:
+      label: "Modloader & Version"
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: "Spielumgebung / Environment"
+      options:
+        - Singleplayer
+        - Multiplayer
+        - Dedicated Server
+        - Desktop-Anwendung / Desktop application
+    validations:
+      required: true
+
+  - type: dropdown
+    id: crash
+    attributes:
+      label: "Zeitpunkt / When did it crash?"
+      options:
+        - Spielstart / Startup
+        - Welt laden / Loading world
+        - Im Spiel / In-game
+        - Menü / Menu
+        - Beenden / Shutdown
+        - Sonstiges / Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Fehlerbeschreibung / Description"
+    validations:
+      required: true
+
+  - type: textarea
+    id: mods
+    attributes:
+      label: "Installierte Mods / Installed mods"
+
+  - type: textarea
+    id: crashlog
+    attributes:
+      label: "Crash Report / latest.log"
+      description: "Datei anhängen. Persönliche Daten vorher entfernen."
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: "Screenshots"
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "Bestätigung / Confirmation"
+      options:
+        - label: "Ich habe nach bestehenden Meldungen gesucht / I checked existing issues."
+          required: true
