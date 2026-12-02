@@ -1,0 +1,113 @@
+name: "Kompatibilitätsproblem / Compatibility Report"
+description: "Melde Konflikte zwischen AETHERYN und anderen Mods."
+title: "[COMPATIBILITY] "
+labels: ["bug", "compatibility"]
+
+body:
+  - type: dropdown
+    id: project
+    attributes:
+      label: "Projekt / Project"
+      options:
+        - AETHERYN RPG
+        - AETHERYN Generator
+        - AETHERYN Command UI
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: "AETHERYN-Version"
+    validations:
+      required: true
+
+  - type: input
+    id: minecraft
+    attributes:
+      label: "Minecraft-Version"
+    validations:
+      required: true
+
+  - type: input
+    id: modloader
+    attributes:
+      label: "Modloader & Version"
+    validations:
+      required: true
+
+  - type: input
+    id: affected_mod
+    attributes:
+      label: "Betroffene Mod / Affected mod"
+    validations:
+      required: true
+
+  - type: input
+    id: affected_mod_version
+    attributes:
+      label: "Version der betroffenen Mod / Affected mod version"
+    validations:
+      required: true
+
+  - type: input
+    id: mod_link
+    attributes:
+      label: "Link zur Mod / Mod URL"
+      placeholder: "https://www.curseforge.com/..."
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Art des Konflikts / Conflict type"
+      options:
+        - Spielabsturz / Crash
+        - Designengine / Design engine
+        - Übersetzungsengine / Translation engine
+        - Schriftart / Font
+        - Benutzeroberfläche / User interface
+        - Tastenkombinationen / Keybindings
+        - Rendering
+        - Spielmechanik / Gameplay
+        - Performance
+        - Sonstiges / Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Problembeschreibung / Description"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: "Schritte / Steps to reproduce"
+    validations:
+      required: true
+
+  - type: textarea
+    id: mods
+    attributes:
+      label: "Installierte Mods / Installed mods"
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: "Screenshots"
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Logs / Crash Reports"
+      description: "Persönliche Daten vorher entfernen / Remove personal data before uploading."
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "Bestätigung / Confirmation"
+      options:
+        - label: "Ich habe nach bestehenden Meldungen gesucht / I checked existing issues."
+          required: true
