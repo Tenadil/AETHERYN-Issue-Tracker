@@ -1,0 +1,105 @@
+name: "Übersetzungsfehler / Translation Report"
+description: "Melde fehlende oder fehlerhafte Übersetzungen."
+title: "[TRANSLATION] "
+labels: ["bug", "translation"]
+
+body:
+  - type: dropdown
+    id: project
+    attributes:
+      label: "Projekt / Project"
+      options:
+        - AETHERYN RPG
+        - AETHERYN Generator
+        - AETHERYN Command UI
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: "AETHERYN-Version"
+    validations:
+      required: true
+
+  - type: input
+    id: language
+    attributes:
+      label: "Gewählte Sprache / Selected language"
+      placeholder: "Deutsch / German"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Betroffener Bereich / Affected area"
+      options:
+        - Menüs / Menus
+        - Einstellungen / Settings
+        - Buttons
+        - Tooltips
+        - Mouseover
+        - Gegenstände / Items
+        - Kreaturen / Creatures
+        - Dialoge / Dialogs
+        - Quests
+        - Inventar / Inventory
+        - HUD
+        - Benachrichtigungen / Notifications
+        - Fehlermeldungen / Error messages
+        - Fremdmod / Third-party mod
+        - Sonstiges / Other
+    validations:
+      required: true
+
+  - type: input
+    id: affected_mod
+    attributes:
+      label: "Betroffene Mod / Affected mod"
+      description: "Falls zutreffend / If applicable"
+
+  - type: dropdown
+    id: error_type
+    attributes:
+      label: "Fehlerart / Error type"
+      options:
+        - Fehlende Übersetzung / Missing translation
+        - Falsche Übersetzung / Incorrect translation
+        - Rechtschreibfehler / Spelling error
+        - Grammatikfehler / Grammar error
+        - Fehlende Zeichen / Missing characters
+        - Falsche Formatierung / Incorrect formatting
+        - Sonstiges / Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: current_text
+    attributes:
+      label: "Aktueller Text / Current text"
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggested_text
+    attributes:
+      label: "Korrekturvorschlag / Suggested translation"
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Weitere Informationen / Additional information"
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: "Screenshots"
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "Bestätigung / Confirmation"
+      options:
+        - label: "Ich habe nach bestehenden Meldungen gesucht / I checked existing issues."
+          required: true
