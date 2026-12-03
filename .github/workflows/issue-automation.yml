@@ -1,0 +1,47 @@
+name: AETHERYN Issue Automation
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Assign project and status
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const body = issue.body || "";
+
+            const match = body.match(
+              /^### Projekt \/ Project\s*\r?\n\s*([^\r\n]+)/m
+            );
+
+            const project = match ? match[1].trim() : "";
+
+            const projects = [
+              "AETHERYN RPG",
+              "AETHERYN Generator",
+              "AETHERYN Command UI"
+            ];
+
+            const labels = ["status: pending"];
+
+            if (projects.includes(project)) {
+              labels.push(project);
+            } else if (project === "Alle Projekte / All projects") {
+              labels.push(...projects);
+            }
+
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              labels: labels
+            });
